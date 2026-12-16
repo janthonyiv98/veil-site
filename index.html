@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEIL website</title>
+<meta name="claude:search" content="A dark, luxury e-commerce website for VEIL, a men's lingerie label, with landing, collection, product, about and size guide pages. Black marble, dense black lace and product photography set the mood for luxury lingerie cut to fit men, with grey serif lettering. Shoppers browse six black lace and satin pieces, pick a size and pre-order, or send a suggestion; a store copy page holds ready-to-paste product descriptions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-57.0%20-80.0%20260.0%20260.0%22%3E%3Crect%20x%3D%22-1000%22%20y%3D%22-1000%22%20width%3D%223000%22%20height%3D%223000%22%20fill%3D%22%230A0A0B%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238E8E93%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22butt%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M0%200L32.0%20100L64%200%22/%3E%3Cpath%20d%3D%22M96%203.0H146M96%2050H138.0M96%2097.0H146%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#111113;--line:#26262a;--ink:#e9e7e4;--mute:#a3a2a6;--grey:#8e8e93;--hi:#d8d6d2;
+--serif:"Cormorant Garamond",Georgia,serif;--mark:"Cinzel","Trajan Pro",Georgia,serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0 0 .5em;color:var(--ink)}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:28px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+.mark{font-family:var(--mark);letter-spacing:.32em;color:var(--grey);font-weight:500}
+button,.btn{font:400 15px/1 var(--sans);letter-spacing:.04em;min-height:48px;padding:0 28px;border-radius:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--hi);background:var(--hi);color:#0a0a0b;transition:background .2s,color .2s}
+.btn.ghost,button.ghost{background:transparent;color:var(--ink);border-color:#55555b}
+button:hover,.btn:hover{background:#fff}
+.btn.ghost:hover,button.ghost:hover{background:#1c1c1f}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* review bar + header */
+.review{background:#18181b;color:var(--mute);font-size:14px;padding:10px max(5vw,16px);display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;text-align:center}
+.review a{color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);max-width:none}
+header .logo{font-size:22px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);padding:8px 0}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+.bag{font-size:15px;white-space:nowrap}
+@media(max-width:700px){header .wrap{flex-wrap:wrap;gap:4px 16px}header .logo{flex:1 0 50%}nav{order:3;width:100%;gap:4px 18px}}
+
+/* views */
+[data-view]{display:none}
+[data-view].on{display:block}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,860px);display:grid;align-items:end;background:#0b0b0c url(img/campaign-1.jpg) 62% 30%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,9,.9) 0%,rgba(8,8,9,.55) 42%,rgba(8,8,9,0) 70%),linear-gradient(0deg,rgba(10,10,11,1) 0%,rgba(10,10,11,0) 35%)}
+.hero .in{position:relative;padding:max(5vw,16px);padding-bottom:clamp(48px,8vw,110px);max-width:640px}
+.hero h1{font-size:clamp(44px,7vw,80px)}
+.hero p{font-size:19px;color:#cfcdc9}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+@media(max-width:700px){.hero{background-position:70% 20%;min-height:640px}.hero::before{background:linear-gradient(0deg,rgba(10,10,11,1) 10%,rgba(10,10,11,.75) 50%,rgba(10,10,11,.1) 100%)}}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,2vw,28px)}
+.card{text-decoration:none;display:block}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:#0d0d0e;position:relative}
+.card .ph img,.card .ph svg{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img,.card:hover .ph svg{transform:scale(1.04)}
+.card .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:14px}
+.card h3{font-size:26px;margin:0}
+.card .t{color:var(--mute);font-size:15px}
+.card .pr{font-size:16px;white-space:nowrap}
+.tag{position:absolute;left:12px;top:12px;font-size:13px;background:rgba(10,10,11,.8);padding:4px 10px;color:var(--hi)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+
+/* split sections */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);align-items:center}
+.split img{width:100%;aspect-ratio:1;object-fit:cover}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--bg2)}
+.band-wide{position:relative;min-height:520px;display:grid;align-items:center;background:#0b0b0c url(img/campaign-2.jpg) 30% 40%/cover}
+.band-wide::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,8,9,.95) 0%,rgba(8,8,9,.7) 45%,rgba(8,8,9,.05) 75%)}
+.band-wide .in{position:relative;margin-left:auto;max-width:540px;padding:48px max(5vw,16px)}
+@media(max-width:700px){.band-wide{min-height:600px;align-items:end}.band-wide::before{background:linear-gradient(0deg,rgba(8,8,9,1) 25%,rgba(8,8,9,.2) 80%)}}
+
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 40px;margin-top:40px}
+.pillars div{border-top:1px solid #3a3a3f;padding-top:20px}
+.pillars h3{font-size:26px}
+.pillars p{color:var(--mute);font-size:16px}
+
+/* band detail */
+.sz{display:grid;gap:6px;margin:18px 0 14px}.sz div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}.sz b{font-family:var(--serif);font-size:22px;font-weight:500}.sz span{background:#1a1a1d;padding:8px 12px;color:var(--mute)}
+.promise{font-family:var(--serif);font-size:24px;color:var(--ink)}
+.ask{display:grid;gap:10px}
+.ask textarea,.ask input[type=email]{font:16px/1.5 var(--sans);padding:12px 16px;min-height:48px;background:#0d0d0e;color:var(--ink);border:1px solid #3a3a3f;border-radius:0;width:100%;resize:vertical}
+.ask button{justify-self:start;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #3f3f45;font-size:15px;cursor:pointer}
+.chips input:checked+span{background:var(--hi);color:#0a0a0b;border-color:var(--hi)}
+.chips input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+.wb{background:#121214;border-block:1px solid #1f1f22;height:76px;display:grid;place-items:center;margin:32px 0;box-shadow:inset 0 1px 0 #2a2a2e,inset 0 -1px 0 #050505}
+.wb span{font-size:26px}
+
+/* forms */
+form.join{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;max-width:520px}
+form.join input{flex:1 1 220px;font:16px var(--sans);min-height:48px;padding:0 16px;background:#0d0d0e;color:var(--ink);border:1px solid #3a3a3f;border-radius:0}
+.ok{color:var(--hi);margin-top:12px;min-height:1.5em}
+
+/* product page */
+.pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.pdp .ph{background:#0d0d0e;aspect-ratio:1}
+.pdp .ph img,.pdp .ph svg{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.pdp{grid-template-columns:minmax(0,1fr)}}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:18px}
+.crumb a{color:var(--mute)}
+.price{font-size:22px;margin:4px 0 6px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.sizes button{min-width:60px;padding:0 14px;background:transparent;color:var(--ink);border-color:#3f3f45}
+.sizes button[aria-pressed=true]{background:var(--hi);color:#0a0a0b;border-color:var(--hi)}
+.lbl{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-top:26px}
+.cta{width:100%;margin-top:20px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-size:16px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--mute)}
+details[open] summary::after{content:"–"}
+details ul{margin:0 0 16px;padding-left:18px;color:var(--mute)}
+details p{color:var(--mute)}
+.desc{font-size:18px}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:400;color:var(--mute);font-size:14px}
+td:first-child{font-family:var(--serif);font-size:22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:28px}
+.steps div{background:#121214;padding:24px}
+.steps b{font-family:var(--serif);font-size:24px;font-weight:500;display:block;margin-bottom:6px}
+.steps p{color:var(--mute);font-size:16px;margin:0}
+.fit{display:grid;gap:0}
+.fit div{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.fit b{font-family:var(--serif);font-size:22px;font-weight:500}
+.fit span{color:var(--mute)}
+@media(max-width:600px){.fit div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.draft{border-left:2px solid #5a5a60;padding:10px 16px;color:var(--mute);font-size:15px;background:#121214;margin:20px 0}
+
+/* store copy */
+.copy{border-top:1px solid var(--line);padding:32px 0}
+.copy pre{background:#0d0d0e;border:1px solid var(--line);padding:18px;font:14px/1.6 ui-monospace,Menlo,monospace;color:#cfcdc9;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.copy .row{margin-top:0;align-items:center}
+.copy dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;font-size:15px;margin:10px 0}
+.copy dt{color:var(--mute)}
+.copy dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding:56px max(5vw,16px) 40px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px}
+footer a{display:block;color:var(--mute);text-decoration:none;padding:5px 0;font-size:15px}
+footer a:hover{color:var(--ink)}
+footer .mark{font-size:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="review">Review build. Pre-order prices use the low end of each range. Size measurements are drafts. <a href="#store-copy">Shopify copy</a></div>
+<header><div class="wrap">
+  <a class="logo" href="#home" aria-label="VEIL home" style="color:var(--grey)"><svg viewBox="-4 -4 270 108" style="height:20px;width:auto;display:block" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><path d="M0 0L32 100L64 0"/><path d="M96 3.0H146M96 50H138M96 97.0H146"/><path d="M180 0V100"/><path d="M214 0V97.0H262"/></g></svg></a>
+  <nav>
+    <a href="#collection">Collection</a>
+    <a href="#about">About</a>
+    <a href="#size-guide">Size guide</a>
+  </nav>
+  <span class="bag" id="bag">Bag (0)</span>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+  <div class="hero"><div class="in">
+    <h1>Luxury lingerie for men, cut to fit</h1>
+    <p>Lingerie made for a man's body and sized the American way. Dense stretch lace and silk-blend charmeuse, made to be worn and kept.</p>
+    <div class="row"><a class="btn" href="#collection">Pre-order the collection</a><a class="btn ghost" href="#about">The house</a></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="head"><div><h2>The collection</h2><p class="mute" style="margin:0">Launching in black. Reserve your size now.</p></div><a class="btn ghost" href="#collection">View all six</a></div>
+    <div class="grid" id="homeGrid"></div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap split">
+    <img src="img/nero-lace.jpg" alt="The Nero lace boxer brief with sheer side panels laid flat on black marble" loading="lazy">
+    <div>
+      <h2>Cut for a man's body</h2>
+      <p>Most men's lingerie is a women's pattern made wider, or a small size run with bigger labels sewn in, so an XL fits like a medium. VEIL starts from a man's measurements: room in the front where you need it, leg openings that lie flat, and a rise that stays where it should.</p>
+      <p class="mute">Your size is your waist in inches, the same as your trousers.</p>
+      <div class="sz" id="szMap"></div>
+      <a class="small" href="#size-guide">Full size guide</a>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Why VEIL</h2>
+    <div class="pillars">
+      <div><h3>Lingerie, not novelty</h3><p>Pieces designed as lingerie from the start, not costume and not a joke gift. Made to be worn, washed and worn again.</p></div>
+      <div><h3>Lace is our craft</h3><p>Dense stretch floral lace with a soft, substantial hand, plus silk-blend charmeuse where a piece needs drape. Nothing thin, scratchy or see-through by accident.</p></div>
+      <div><h3>A fit you can count on</h3><p>One fit standard across every piece. Once you know your VEIL size, it is your size in everything we make.</p></div>
+      <div><h3>A name, not a listing</h3><p>No rotating marketplace names and no guessing what arrives. One label, a clean grey VEIL on the waistband, and products described as they are.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band-wide"><div class="in">
+    <h2>The lingerie brand men have been missing</h2>
+    <p>Women have entire houses devoted to lingerie. Men have had a marketplace search bar. VEIL is the alternative: luxury pieces, a real fit and a name you can come back to.</p>
+    <div class="row"><a class="btn" href="#size-guide">Find your size</a></div>
+  </div></div>
+
+  <div class="band"><div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Tell us what you want</h2>
+      <p>VEIL is built around what men actually want to wear. Tell us the piece you can never find, a colour you want next, or where other brands get the fit wrong. We read every suggestion.</p>
+    </div>
+    <form class="ask" id="askForm">
+      <div class="chips" role="group" aria-label="Topic">
+        <label><input type="radio" name="topic" id="tNew" value="A new piece" checked><span>A new piece</span></label>
+        <label><input type="radio" name="topic" id="tCol" value="A colour"><span>A colour</span></label>
+        <label><input type="radio" name="topic" id="tFit" value="Fit or sizing"><span>Fit or sizing</span></label>
+        <label><input type="radio" name="topic" id="tOther" value="Something else"><span>Something else</span></label>
+      </div>
+      <label for="askText" class="small">Your suggestion</label>
+      <textarea id="askText" rows="5" required placeholder="I'd love a lace bodysuit in deep burgundy..."></textarea>
+      <label for="askEmail" class="small">Email, if you'd like a reply (optional)</label>
+      <input id="askEmail" type="email" autocomplete="email" placeholder="Email address">
+      <button type="submit">Send suggestion</button>
+      <div class="ok" id="askOk" role="status"></div>
+    </form>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2>First to know</h2>
+    <p class="mute">Pre-order updates, shipping dates and the first look at new colours.</p>
+    <p class="promise">Our promise: no more than one email a month.</p>
+    <form class="join" id="joinForm">
+      <input id="joinEmail" type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email">
+      <button type="submit">Join the list</button>
+    </form>
+    <div class="ok" id="joinOk" role="status"></div>
+  </div></div>
+</section>
+
+<!-- COLLECTION -->
+<section data-view="collection">
+  <div class="band"><div class="wrap">
+    <div class="head"><div><h1>The collection</h1><p class="mute" style="margin:0">Six pieces of luxury lingerie for men, launching in black.</p></div><span class="small">Pre-order. Sizes XS to XL.</span></div>
+    <div class="grid" id="colGrid"></div>
+  </div></div>
+</section>
+
+<!-- PRODUCT -->
+<section data-view="product">
+  <div class="band"><div class="wrap" id="pdp"></div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>Complete the set</h2>
+    <div class="grid" id="moreGrid"></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section data-view="about">
+  <div class="band"><div class="wrap split">
+    <div>
+      <h1>The house of VEIL</h1>
+      <p class="desc">VEIL is a luxury lingerie label for men ~ Started because well, we couldn't find one.</p>
+      <p>Search for men's lingerie and you get two things: costume pieces, or cheap imports cut on small size runs, where an XL fits like a medium and the lace pills after one wash. There was nothing in between ~ no label that took men's lingerie seriously ~ made it well ~ or got the fit right.</p>
+      <p>So we built the one we wanted to buy. Lace is our craft: dense stretch floral lace with real weight, and silk-blend charmeuse for the pieces that need drape. Every pattern is drafted for a man's body and sized the American way, by waist in inches, so the size on the label is the size that fits.</p>
+    </div>
+    <img src="img/campaign-2.jpg" alt="A man wearing a black VEIL brief with lace side panels and a grey VEIL waistband" style="aspect-ratio:4/5;object-position:35% 50%">
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>What we hold to</h2>
+    <div class="pillars">
+      <div><h3>Fit first</h3><p>A beautiful piece that does not fit is not luxury. We start every pattern from a man's measurements and hold one fit standard across the collection.</p></div>
+      <div><h3>Lace, done properly</h3><p>Lace is what we know. We choose it for density and hand, so it holds its shape, feels smooth on the skin and lasts.</p></div>
+      <div><h3>Honest materials</h3><p>We describe our fabrics by what they are. When our final samples arrive, we will tell you more about where they come from.</p></div>
+      <div><h3>Fewer, better</h3><p>Six pieces at launch, all in black. Each has a reason to exist, and each is made to last longer than a season.</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap split">
+    <img src="img/linea.jpg" alt="The Linea satin short with wide lace hem on black marble" loading="lazy">
+    <div>
+      <h2>Why pre-order</h2>
+      <p>We are producing our first run in small quantities. Pre-ordering reserves your size at launch pricing and tells us how many of each piece to make, so nothing goes to waste.</p>
+      <p class="mute">You will get an email with your shipping window before anything is charged.</p>
+      <div class="row"><a class="btn" href="#collection">Shop the collection</a></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- SIZE GUIDE -->
+<section data-view="size-guide">
+  <div class="band"><div class="wrap">
+    <h1>Size guide</h1>
+    <p class="desc">VEIL uses American sizing, XS to XL. Your size is set by your natural waist in inches. If you wear a 32 in trousers, you are a Medium.</p>
+    <p class="draft">Draft measurements, to be confirmed against production samples before launch.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Size</th><th>Waist (in)</th><th>Hip (in)</th><th>Pant size</th><th>Chest (in), the Veil</th></tr></thead>
+      <tbody id="sizeRows"></tbody>
+    </table></div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2>How to measure</h2>
+    <p class="mute">Use a soft tape measure over bare skin or thin underwear. Keep the tape level and snug, not tight.</p>
+    <div class="steps">
+      <div><b>Waist</b><p>Measure around your natural waist, just above the hip bones where your body bends side to side.</p></div>
+      <div><b>Hip</b><p>Stand with feet together and measure around the fullest part of your seat.</p></div>
+      <div><b>Chest</b><p>For the Veil bodysuit. Measure around the fullest part of your chest, under the arms.</p></div>
+      <div><b>Torso</b><p>For the Veil. If you are over 6'2" or have a long torso, size up.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>How each piece fits</h2>
+    <div class="fit" id="fitRows"></div>
+    <p class="mute" style="margin-top:28px">Between sizes? Size down in the Atelier and Seta, stay true to size in the Ombra, for a closer fit, and up in the Nero and Linea for more room. Every waistband is the same firm medium-width elastic, so it sits the same way on every piece.</p>
+  </div></div>
+</section>
+
+<!-- STORE COPY -->
+<section data-view="store-copy">
+  <div class="band"><div class="wrap">
+    <h1>Shopify product copy</h1>
+    <p class="desc">Ready to paste. Each product has a title, price, SEO description and body HTML for the Shopify description field (use the &lt;&gt; code view in the editor).</p>
+    <p class="draft">Prices use the low end of each pre-order range. Care instructions are standard lace care, to be confirmed with your manufacturer.</p>
+    <div id="copyList"></div>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><div style="color:var(--grey)" aria-label="VEIL"><svg viewBox="-4 -4 270 108" style="height:30px;width:auto;display:block" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M0 0L32 100L64 0"/><path d="M96 2.5H146M96 50H138M96 97.5H146"/><path d="M180 0V100"/><path d="M214 0V97.5H262"/></g></svg></div><p class="small" style="margin-top:12px">Luxury lace for men. Launching in black.</p></div>
+  <div><a href="#collection">Collection</a><a href="#about">About</a><a href="#size-guide">Size guide</a></div>
+  <div id="footProducts"></div>
+  <div><span class="small">Care: hand wash cold, lay flat to dry.</span></div>
+</div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <pattern id="lace" width="30" height="30" patternUnits="userSpaceOnUse">
+   <rect width="30" height="30" fill="#0b0b0c"/>
+   <path d="M0 0L30 30M30 0L0 30" stroke="#1d1d20" stroke-width=".6"/>
+   <g fill="none" stroke="#3a3a40" stroke-width="1.1">
+    <circle cx="15" cy="15" r="2.6"/>
+    <ellipse cx="15" cy="9" rx="2.4" ry="4.6"/>
+    <ellipse cx="15" cy="9" rx="2.4" ry="4.6" transform="rotate(72 15 15)"/>
+    <ellipse cx="15" cy="9" rx="2.4" ry="4.6" transform="rotate(144 15 15)"/>
+    <ellipse cx="15" cy="9" rx="2.4" ry="4.6" transform="rotate(216 15 15)"/>
+    <ellipse cx="15" cy="9" rx="2.4" ry="4.6" transform="rotate(288 15 15)"/>
+    <path d="M0 0q4 3 0 6M30 30q-4-3 0-6M30 0q-3 4-6 0M0 30q3-4 6 0"/>
+   </g>
+  </pattern>
+  <radialGradient id="spot" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#09090a"/></radialGradient>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#202023"/><stop offset="1" stop-color="#0e0e10"/></linearGradient>
+ </defs>
+</svg>
+
+<script>
+{
+const P=[
+ {id:'seta',name:'The Seta',type:'Lace thong',price:68,range:'$68–$88',img:'img/seta.jpg',
+  alt:'The Seta lace thong with covered pouch on black marble, grey VEIL waistband',
+  lede:'Minimal at the back, considered at the front.',
+  body:'The Seta pairs a fully covered, contoured pouch with a body of dense stretch floral lace and a clean thong back. Premium nylon-spandex lace holds its shape and feels smooth against the skin, with scalloped lace edges at the hip. It is finished, like every VEIL piece, with our medium-width waistband in firm, smooth elastic and grey VEIL lettering.',
+  points:['Covered, contoured pouch','Dense stretch floral lace body with scalloped hip edges','Thong back','Medium-width smooth elastic waistband, grey VEIL lettering'],
+  fabric:'Dense stretch floral lace in premium nylon-spandex. Waistband in firm medium-width elastic with a smooth finish.',
+  fit:'Close fit with a low-profile pouch. Between sizes, size down.',
+  seo:'The Seta: a men\'s dense stretch lace thong with a covered pouch and the medium-width VEIL waistband. Black. American sizing XS to XL.'},
+ {id:'ombra',name:'The Ombra',type:'Lace brief',price:72,range:'$72–$92',img:'img/ombra.jpg',
+  alt:'The Ombra lace brief on black marble, grey VEIL waistband',
+  lede:'The everyday brief, rewritten in lace.',
+  body:'The Ombra is a classic brief cut in dense stretch floral lace, with a contoured front, a full back and scalloped lace edges at the leg. Premium nylon-spandex lace holds its shape and feels smooth against the skin, so it wears as easily as the basics it replaces. It is finished with the medium-width VEIL waistband in firm, smooth elastic with grey lettering, the same band as every piece in the collection.',
+  points:['Contoured front in dense stretch floral lace','Full back coverage','Scalloped lace leg edges','Medium-width smooth elastic waistband, grey VEIL lettering'],
+  fabric:'Dense stretch floral lace in premium nylon-spandex. Waistband in firm medium-width elastic with a smooth finish.',
+  fit:'Classic brief rise and coverage. True to size.',
+  seo:'The Ombra: a men\'s brief in dense stretch floral lace with a contoured front and the medium-width VEIL waistband. Black. American sizing XS to XL.'},
+ {id:'atelier',name:'The Atelier',type:'Lace jockstrap',price:78,range:'$78–$98',img:'img/atelier.jpg',
+  alt:'The Atelier lace jockstrap with lace leg straps on black marble, grey VEIL waistband',
+  lede:'A jockstrap built like tailoring.',
+  body:'The Atelier pairs a contoured pouch in dense stretch floral lace with matching lace leg straps that frame rather than cut. The lace has a soft, substantial hand and holds its shape through the day, and the straps are edged so they lie flat. It is finished with the medium-width VEIL waistband in firm, smooth elastic with grey lettering, the same band as every piece in the collection.',
+  points:['Contoured pouch in dense stretch floral lace','Matching lace leg straps with finished edges','Open back','Medium-width smooth elastic waistband, grey VEIL lettering'],
+  fabric:'Dense stretch floral lace in premium nylon-spandex. Waistband in firm medium-width elastic with a smooth finish.',
+  fit:'Supportive pouch, straps sit under the seat without digging. Between sizes, size down.',
+  seo:'The Atelier: a men\'s lace jockstrap with a dense stretch lace pouch, matching lace leg straps and the medium-width VEIL waistband. Black. Sizes XS to XL.'},
+ {id:'nero',name:'The Nero',type:'Lace boxer brief',price:88,range:'$88–$108',img:'img/nero-lace.jpg',
+  alt:'The Nero lace boxer brief with sheer side panels on black marble, grey VEIL waistband',
+  lede:'The foundation of the collection.',
+  body:'The Nero is a full boxer brief with a front panel of dense stretch floral lace, set between sheer mesh side panels traced with lace. The contrast is deliberate: the lace gives weight and coverage where it matters, and the mesh keeps the line light at the hip. A shaped front seam and finished leg openings keep it in place through the day. It is finished with the medium-width VEIL waistband in firm, smooth elastic with grey lettering.',
+  points:['Front panel in dense stretch floral lace','Sheer mesh side panels with lace detailing','Shaped front seam and finished leg openings','Medium-width smooth elastic waistband, grey VEIL lettering'],
+  fabric:'Dense stretch floral lace in premium nylon-spandex, with sheer stretch mesh side panels. Waistband in firm medium-width elastic with a smooth finish.',
+  fit:'True to size with full coverage at the front and a lighter feel at the hip. Between sizes, size up.',
+  seo:'The Nero: a men\'s boxer brief in dense stretch floral lace with sheer mesh side panels and the medium-width VEIL waistband. Black. American sizing XS to XL.'},
+ {id:'linea',name:'The Linea',type:'Satin thigh short',price:98,range:'$98–$128',img:'img/linea.jpg',
+  alt:'The Linea satin short with wide lace hem on black marble, grey VEIL waistband',
+  lede:'Silk-blend charmeuse with a dense lace hem.',
+  body:'The Linea is a thigh-length short in silk-blend charmeuse, with a fluid drape and a soft sheen that catches low light. A wide hem of dense floral lace finishes each leg. Wear it to sleep, to lounge, or on its own. It is set on the medium-width VEIL waistband in firm, smooth elastic with grey lettering, the same band as every piece in the collection.',
+  points:['Silk-blend charmeuse body','Wide dense floral lace hem','Thigh-length, relaxed through the leg','Medium-width smooth elastic waistband, grey VEIL lettering'],
+  fabric:'Silk-blend charmeuse body with a dense stretch floral lace hem. Waistband in firm medium-width elastic with a smooth finish.',
+  fit:'Relaxed through the seat and leg, ends mid-thigh. Between sizes, size up.',
+  seo:'The Linea: a men\'s thigh-length short in silk-blend charmeuse with a wide lace hem and the medium-width VEIL waistband. Black. Sizes XS to XL.'},
+ {id:'the-veil',name:'The Veil',type:'Lace bodysuit',price:168,range:'$168–$218',img:'',
+  alt:'Illustration of the Veil bodysuit: long sleeves, high neck, lace throughout, VEIL waistband at the waist',
+  lede:'The piece the house is named for.',
+  body:'The Veil is a long-sleeve, high-neck bodysuit in dense stretch floral lace, cut close from collar to cuff and finished with a shorts bottom. The medium-width VEIL waistband sits at the natural waist, the same firm, smooth elastic with grey lettering that finishes every piece, so the bodysuit reads as one line from neck to thigh.',
+  points:['Long sleeves and high neck in dense stretch floral lace','Close fit through the body and arms','Shorts bottom','Medium-width smooth elastic waistband at the natural waist, grey VEIL lettering'],
+  fabric:'Dense stretch floral lace in premium nylon-spandex. Waistband in firm medium-width elastic with a smooth finish.',
+  fit:'Second-skin fit through the chest and arms. Size by chest. Long torso or over 6\'2", size up.',
+  seo:'The Veil: a men\'s long-sleeve, high-neck lace bodysuit with a shorts bottom and the medium-width VEIL waistband at the natural waist. Black. Sizes XS to XL.'}
+];
+const S=[['XS','26–28','33–35','26–28','32–34'],['S','29–31','36–38','29–31','35–37'],['M','32–34','39–41','32–34','38–40'],['L','35–37','42–44','35–37','41–43'],['XL','38–40','45–47','38–40','44–46']];
+const CARE='Hand wash cold with a gentle detergent. Do not wring. Lay flat to dry, away from heat. Do not tumble dry or iron the lace.';
+const $=i=>document.getElementById(i);
+
+const veilSvg=()=>`<svg viewBox="0 0 400 400" role="img" aria-label="Illustration of the Veil bodysuit">
+<rect width="400" height="400" fill="url(#spot)"/>
+<ellipse cx="200" cy="372" rx="120" ry="10" fill="#050505" opacity=".7"/>
+<g stroke="#2e2e33" stroke-width="1.2">
+<path fill="url(#lace)" d="M176 26h48l4 30h-56z"/>
+<path fill="url(#lace)" d="M172 54q28 8 56 0q34 8 62 18q26 12 32 48l26 178q-12 10-30 4l-22-150-24-28q-6 70-10 128H138q-4-58-10-128l-24 28-22 150q-18 6-30-4l26-178q6-36 32-48q28-10 62-18z"/>
+<path fill="url(#lace)" d="M134 274q66 10 132 0l14 92q-32 10-62 2q-10-30-18-34q-8 4-18 34q-30 8-62-2z"/>
+<path fill="url(#band)" d="M136 244q64 10 128 0l2 30q-66 10-132 0z"/>
+</g>
+<text x="200" y="266" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="14" letter-spacing="4" fill="#8e8e93">VEIL</text>
+</svg>`;
+const pic=(p,lazy)=>p.img?`<img src="${p.img}" alt="${p.alt}"${lazy?' loading="lazy"':''}>`:veilSvg();
+const card=p=>`<a class="card" href="#${p.id}"><div class="ph">${pic(p,1)}<span class="tag">Pre-order</span></div><div class="meta"><div><h3>${p.name}</h3><div class="t">${p.type}</div></div><div class="pr">$${p.price}</div></div></a>`;
+
+$('homeGrid').innerHTML=P.map(card).join('');
+$('colGrid').innerHTML=P.map(card).join('');
+$('footProducts').innerHTML=P.map(p=>`<a href="#${p.id}">${p.name}</a>`).join('');
+$('sizeRows').innerHTML=S.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+$('szMap').innerHTML=S.map(r=>`<div><b>${r[0]}</b><span>Trouser waist ${r[3]}</span></div>`).join('');
+$('fitRows').innerHTML=P.map(p=>`<div><b>${p.name}</b><span>${p.fit}</span></div>`).join('');
+
+const html=p=>`<p><strong>${p.lede}</strong></p>
+<p>${p.body}</p>
+<ul>
+${p.points.map(x=>`  <li>${x}</li>`).join('\n')}
+  <li>Colour: Black</li>
+  <li>American sizing, XS to XL. See the size guide.</li>
+</ul>
+<p><strong>Fabric:</strong> ${p.fabric}</p>
+<p><strong>Fit:</strong> ${p.fit}</p>
+<p><strong>Care:</strong> ${CARE}</p>`;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+$('copyList').innerHTML=P.map((p,i)=>`<div class="copy">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">${p.name}</h2><button class="ghost" data-copy="${i}">Copy body HTML</button></div>
+<dl><dt>Title</dt><dd>${p.name}</dd><dt>Type</dt><dd>${p.type}</dd><dt>Price</dt><dd>$${p.price}.00 (range ${p.range})</dd><dt>Variants</dt><dd>Size: XS, S, M, L, XL. Colour: Black</dd><dt>SEO description</dt><dd>${p.seo}</dd><dt>Tags</dt><dd>lace, black, pre-order, ${p.type.toLowerCase()}</dd></dl>
+<pre>${esc(html(p))}</pre></div>`).join('');
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(html(P[b.dataset.copy]));b.textContent='Copied'}catch{b.textContent='Select the text below to copy'}setTimeout(()=>b.textContent='Copy body HTML',2200)});
+
+let bag=0,size='';
+const pdp=p=>{
+ size='';
+ $('pdp').innerHTML=`<div class="crumb"><a href="#collection">Collection</a> / ${p.name}</div>
+ <div class="pdp"><div class="ph">${pic(p)}</div>
+ <div>
+  <h1>${p.name}</h1>
+  <div class="mute">${p.type} · Black</div>
+  <div class="price">$${p.price} <span class="small">pre-order</span></div>
+  <p class="desc" style="margin-top:20px"><em style="font-family:var(--serif);font-size:22px">${p.lede}</em></p>
+  <p>${p.body}</p>
+  <div class="lbl"><span>Size</span><a href="#size-guide" class="small">Size guide</a></div>
+  <div class="sizes" role="group" aria-label="Size">${S.map(r=>`<button type="button" aria-pressed="false" data-size="${r[0]}">${r[0]}</button>`).join('')}</div>
+  <div class="small" id="sizeNote">Waist in inches: ${S.map(r=>r[0]+' '+r[1]).join(', ')}</div>
+  <button class="cta" id="addBtn" type="button">Select a size</button>
+  <div class="ok" id="addOk" role="status"></div>
+  <details open><summary>Details</summary><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+  <details><summary>Fabric</summary><p>${p.fabric}</p></details>
+  <details><summary>Fit</summary><p>${p.fit}</p></details>
+  <details><summary>Care</summary><p>${CARE}</p></details>
+  <details><summary>The waistband</summary><p>The same medium-width waistband finishes every VEIL piece: firm elastic, a smooth finish, and VEIL in clean grey lettering. It is the only branding we use.</p></details>
+ </div></div>`;
+ $('moreGrid').innerHTML=P.filter(x=>x!==p).slice(0,4).map(card).join('');
+};
+$('pdp').addEventListener('click',e=>{
+ const s=e.target.closest('[data-size]');
+ if(s){size=s.dataset.size;document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b===s));const p=P.find(x=>x.id===cur);$('addBtn').textContent=`Pre-order ${p.name}, ${size}`;$('addOk').textContent='';return}
+ if(e.target.id==='addBtn'){if(!size){$('addOk').textContent='Choose a size first.';return}bag++;$('bag').textContent=`Bag (${bag})`;$('addOk').textContent=`Added. This preview does not take orders; checkout runs on Shopify.`}
+});
+
+$('askForm').addEventListener('submit',e=>{e.preventDefault();$('askOk').textContent='Thank you, noted. This preview does not send suggestions; on Shopify this goes to your inbox through the contact form.';e.target.reset()});
+
+$('joinForm').addEventListener('submit',e=>{e.preventDefault();$('joinOk').textContent='Thank you. This preview does not send emails; on Shopify this connects to your mailing list.';e.target.reset()});
+
+let cur='';
+const views=['home','collection','about','size-guide','store-copy'];
+const route=()=>{
+ const h=location.hash.slice(1)||'home';
+ const p=P.find(x=>x.id===h);
+ const v=p?'product':(views.includes(h)?h:'home');
+ if(p){cur=p.id;pdp(p)}
+ document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v||(p&&a.getAttribute('href')==='#collection')));
+ document.title=(p?p.name:{home:'VEIL',collection:'Collection','about':'About','size-guide':'Size guide','store-copy':'Shopify copy'}[v])+' · VEIL';
+ window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
