@@ -1,5 +1,6 @@
 // VEIL site worker: serves the static site and stores waitlist sign-ups and suggestions.
 import { DurableObject } from "cloudflare:workers";
+import { pageFor, sitemap, SITE } from "./pages.js";
 
 // SHA-256 of the private admin key. The key itself is not in this repository.
 const ADMIN_HASH = "1afdb8295d3c275a1bdbfe8212899a4df5b98cf94ef978582c8fffe4d26e81f7";
@@ -78,6 +79,36 @@ async function admin(url, env) {
   return new Response(html, { headers: { "content-type": "text/html;charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
 
+const attr = v => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+async function render(req, env, page, status) {
+  const shell = await env.ASSETS.fetch(new Request(new URL("/", req.url), { headers: req.headers }));
+  const canonical = SITE + (page.path === "/" ? "/" : page.path);
+  const img = SITE + page.image;
+  const head = [
+    `<meta name="description" content="${attr(page.desc)}">`,
+    page.noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${canonical}">`,
+    `<meta property="og:site_name" content="VEIL">`,
+    `<meta property="og:type" content="${page.type === "article" ? "article" : page.type === "product" ? "product" : "website"}">`,
+    `<meta property="og:title" content="${attr(page.title)}">`,
+    `<meta property="og:description" content="${attr(page.desc)}">`,
+    `<meta property="og:url" content="${canonical}">`,
+    `<meta property="og:image" content="${img}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${attr(page.title)}">`,
+    `<meta name="twitter:description" content="${attr(page.desc)}">`,
+    `<meta name="twitter:image" content="${img}">`,
+    `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
+    ...page.ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`),
+  ].join("\n");
+  const out = new HTMLRewriter()
+    .on("title", { element(e) { e.setInnerContent(page.title); } })
+    .on('meta[name="claude:search"]', { element(e) { e.remove(); } })
+    .on("head", { element(e) { e.append(head, { html: true }); } })
+    .on("[data-view]", { element(e) { if (e.getAttribute("data-view") === page.view) e.setAttribute("class", "on"); } })
+    .transform(shell);
+  return new Response(out.body, { status, headers: { "content-type": "text/html;charset=utf-8", "cache-control": "public, max-age=0, must-revalidate" } });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -87,6 +118,16 @@ export default {
     }
     if (url.pathname === "/api/health") return json({ ok: true });
     if (url.pathname === "/api/signups") return admin(url, env);
-    return env.ASSETS.fetch(req);
+    if (url.hostname === "www.veilhomme.com") return Response.redirect(SITE + url.pathname + url.search, 301);
+    if (url.pathname === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
+    if (url.pathname === "/sitemap.xml") return new Response(sitemap(), { headers: { "content-type": "application/xml" } });
+    if (url.pathname.length > 1 && url.pathname.endsWith("/")) return Response.redirect(url.origin + url.pathname.replace(/\/+$/, "") + url.search, 301);
+    if (url.pathname === "/index.html") return Response.redirect(url.origin + "/", 301);
+    const page = pageFor(url.pathname);
+    if (page) return render(req, env, page, 200);
+    const res = await env.ASSETS.fetch(req);
+    if (res.status !== 404) return res;
+    return render(req, env, { path: url.pathname, view: "home", title: "Page not found | VEIL",
+      desc: "This page doesn't exist. Explore VEIL, luxury lingerie for men.", image: "/img/og.jpg", type: "website", ld: [], noindex: true }, 404);
   },
 };
