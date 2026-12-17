@@ -539,8 +539,23 @@ const route=()=>{
  document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v||(p&&a.getAttribute('href')==='#collection')));
  document.title=(p?p.name:{home:'VEIL',collection:'The Lace Collection','about':'About','size-guide':'Size guide','store-copy':'Shopify copy'}[v])+' · VEIL';
- if(wl)setTimeout(()=>$(wl).scrollIntoView(),0);else window.scrollTo(0,0);
+ if(wl)jump(wl);else window.scrollTo(0,0);
 };
+const jump=id=>{
+ const go=b=>{const el=$(id);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-70;window.scrollTo({top:y,behavior:b})};
+ const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+ requestAnimationFrame(()=>go(smooth));setTimeout(()=>go(smooth),450);
+};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href="#waitlist"],a[href="#suggest"]');if(!a)return;
+ e.preventDefault();
+ const onProduct=document.querySelector('[data-view=product].on')&&a.getAttribute('href')==='#waitlist';
+ if(onProduct){jump('notifyForm');return}
+ const home=document.querySelector('[data-view=home]');
+ if(!home.classList.contains('on')){document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===home));document.querySelectorAll('nav a').forEach(x=>x.removeAttribute('aria-current'));document.title='VEIL'}
+ history.replaceState(null,'',a.getAttribute('href'));
+ jump(a.getAttribute('href')==='#waitlist'?'waitlistBand':'suggestBand');
+});
 addEventListener('hashchange',route);route();
 }
 </script>
