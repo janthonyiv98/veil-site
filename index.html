@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VEIL website</title>
-<meta name="claude:search" content="A dark, luxury e-commerce website for VEIL, a men's lingerie label, with landing, collection, product, about and size guide pages. Black marble, dense black lace and product photography set the mood for luxury lingerie cut to fit men, with grey serif lettering. Shoppers browse six black lace and satin pieces, pick a size and pre-order, or send a suggestion; a store copy page holds ready-to-paste product descriptions.">
+<meta name="claude:search" content="A dark, luxury website for VEIL, a men's lingerie label, with landing, collection, product, about and size guide pages. Black marble, dense black lace and product photography set the mood for luxury lingerie cut to fit men, with grey serif lettering. Shoppers browse six black lace and satin pieces, pick a size and join the waitlist, or send a suggestion; a store copy page holds ready-to-paste product descriptions.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-57.0%20-80.0%20260.0%20260.0%22%3E%3Crect%20x%3D%22-1000%22%20y%3D%22-1000%22%20width%3D%223000%22%20height%3D%223000%22%20fill%3D%22%230A0A0B%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238E8E93%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22butt%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M0%200L32.0%20100L64%200%22/%3E%3Cpath%20d%3D%22M96%203.0H146M96%2050H138.0M96%2097.0H146%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -161,7 +161,7 @@ footer .mark{font-size:28px}
 </style>
 </head>
 <body>
-<div class="review">Review build. Pre-order prices use the low end of each range. Size measurements are drafts. <a href="#store-copy">Shopify copy</a></div>
+<div class="review">Launching soon. <a href="#waitlist">Join the waitlist</a> for first access.</div>
 <header><div class="wrap">
   <a class="logo" href="#home" aria-label="VEIL home" style="color:var(--grey)"><svg viewBox="-4 -4 270 108" style="height:20px;width:auto;display:block" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><path d="M0 0L32 100L64 0"/><path d="M96 3.0H146M96 50H138M96 97.0H146"/><path d="M180 0V100"/><path d="M214 0V97.0H262"/></g></svg></a>
   <nav>
@@ -169,7 +169,7 @@ footer .mark{font-size:28px}
     <a href="#about">About</a>
     <a href="#size-guide">Size guide</a>
   </nav>
-  <span class="bag" id="bag">Bag (0)</span>
+  <a class="btn ghost" href="#waitlist" style="min-height:40px;padding:0 16px;font-size:14px">Join the waitlist</a>
 </div></header>
 
 <main>
@@ -178,11 +178,11 @@ footer .mark{font-size:28px}
   <div class="hero"><div class="in">
     <h1>Luxury lingerie for men, cut to fit</h1>
     <p>Lingerie made for a man's body and sized the American way. Dense stretch lace and silk-blend charmeuse, made to be worn and kept.</p>
-    <div class="row"><a class="btn" href="#collection">Pre-order the collection</a><a class="btn ghost" href="#about">The house</a></div>
+    <div class="row"><a class="btn" href="#waitlist">Join the waitlist</a><a class="btn ghost" href="#collection">See the collection</a></div>
   </div></div>
 
   <div class="band"><div class="wrap">
-    <div class="head"><div><h2>The collection</h2><p class="mute" style="margin:0">Launching in black. Reserve your size now.</p></div><a class="btn ghost" href="#collection">View all six</a></div>
+    <div class="head"><div><h2>The collection</h2><p class="mute" style="margin:0">Launching in black. Join the waitlist for first access.</p></div><a class="btn ghost" href="#collection">View all six</a></div>
     <div class="grid" id="homeGrid"></div>
   </div></div>
 
@@ -234,13 +234,13 @@ footer .mark{font-size:28px}
     </form>
   </div></div>
 
-  <div class="band alt"><div class="wrap">
-    <h2>First to know</h2>
-    <p class="mute">Pre-order updates, shipping dates and the first look at new colours.</p>
+  <div class="band alt" id="waitlistBand"><div class="wrap">
+    <h2>Join the waitlist</h2>
+    <p class="mute">Be first to know when VEIL opens. Waitlist members get first access to the launch, before anyone else.</p>
     <p class="promise">Our promise: no more than one email a month.</p>
     <form class="join" id="joinForm">
       <input id="joinEmail" type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email">
-      <button type="submit">Join the list</button>
+      <button type="submit">Join the waitlist</button>
     </form>
     <div class="ok" id="joinOk" role="status"></div>
   </div></div>
@@ -249,7 +249,7 @@ footer .mark{font-size:28px}
 <!-- COLLECTION -->
 <section data-view="collection">
   <div class="band"><div class="wrap">
-    <div class="head"><div><h1>The collection</h1><p class="mute" style="margin:0">Six pieces of luxury lingerie for men, launching in black.</p></div><span class="small">Pre-order. Sizes XS to XL.</span></div>
+    <div class="head"><div><h1>The collection</h1><p class="mute" style="margin:0">Six pieces of luxury lingerie for men, launching in black.</p></div><span class="small">Coming soon. Sizes XS to XL.</span></div>
     <div class="grid" id="colGrid"></div>
   </div></div>
 </section>
@@ -286,10 +286,10 @@ footer .mark{font-size:28px}
   <div class="band"><div class="wrap split">
     <img src="img/linea.jpg" alt="The Linea satin short with wide lace hem on black marble" loading="lazy">
     <div>
-      <h2>Why pre-order</h2>
-      <p>We are producing our first run in small quantities. Pre-ordering reserves your size at launch pricing and tells us how many of each piece to make, so nothing goes to waste.</p>
-      <p class="mute">You will get an email with your shipping window before anything is charged.</p>
-      <div class="row"><a class="btn" href="#collection">Shop the collection</a></div>
+      <h2>Why a waitlist</h2>
+      <p>We will not sell anything we have not held, worn and washed ourselves. Our samples are being made now, and every piece is being fit-tested before we take a single order.</p>
+      <p class="mute">Join the waitlist and you will hear first when the collection is ready, with first access before we open to everyone.</p>
+      <div class="row"><a class="btn" href="#waitlist">Join the waitlist</a></div>
     </div>
   </div></div>
 </section>
@@ -299,7 +299,7 @@ footer .mark{font-size:28px}
   <div class="band"><div class="wrap">
     <h1>Size guide</h1>
     <p class="desc">VEIL uses American sizing, XS to XL. Your size is set by your natural waist in inches. If you wear a 32 in trousers, you are a Medium.</p>
-    <p class="draft">Draft measurements, to be confirmed against production samples before launch.</p>
+    <p class="draft">Measurements will be confirmed against our final samples before launch.</p>
     <div class="scroll"><table class="stack">
       <thead><tr><th>Size</th><th>Waist (in)</th><th>Hip (in)</th><th>Pant size</th><th>Chest (in), the Veil</th></tr></thead>
       <tbody id="sizeRows"></tbody>
@@ -430,7 +430,7 @@ const veilSvg=()=>`<svg viewBox="0 0 400 400" role="img" aria-label="Illustratio
 <text x="200" y="266" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="14" letter-spacing="4" fill="#8e8e93">VEIL</text>
 </svg>`;
 const pic=(p,lazy)=>p.img?`<img src="${p.img}" alt="${p.alt}"${lazy?' loading="lazy"':''}>`:veilSvg();
-const card=p=>`<a class="card" href="#${p.id}"><div class="ph">${pic(p,1)}<span class="tag">Pre-order</span></div><div class="meta"><div><h3>${p.name}</h3><div class="t">${p.type}</div></div><div class="pr">$${p.price}</div></div></a>`;
+const card=p=>`<a class="card" href="#${p.id}"><div class="ph">${pic(p,1)}<span class="tag">Coming soon</span></div><div class="meta"><div><h3>${p.name}</h3><div class="t">${p.type}</div></div><div class="pr">$${p.price}</div></div></a>`;
 
 $('homeGrid').innerHTML=P.map(card).join('');
 $('colGrid').innerHTML=P.map(card).join('');
@@ -456,7 +456,18 @@ $('copyList').innerHTML=P.map((p,i)=>`<div class="copy">
 <pre>${esc(html(p))}</pre></div>`).join('');
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(html(P[b.dataset.copy]));b.textContent='Copied'}catch{b.textContent='Select the text below to copy'}setTimeout(()=>b.textContent='Copy body HTML',2200)});
 
-let bag=0,size='';
+const ENDPOINT='__ENDPOINT__';
+const send=async(form,out,data,ok)=>{
+ const b=form.querySelector('button[type=submit]'),label=b.textContent;
+ b.disabled=true;b.textContent='Sending...';out.textContent='';
+ try{
+  const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_template:'table',_captcha:'false',page:location.href})});
+  if(!res.ok)throw 0;
+  out.textContent=ok;form.reset();
+ }catch{out.textContent='Something went wrong. Please try again in a moment.'}
+ b.disabled=false;b.textContent=label;
+};
+let size='';
 const pdp=p=>{
  size='';
  $('pdp').innerHTML=`<div class="crumb"><a href="#collection">Collection</a> / ${p.name}</div>
@@ -464,13 +475,17 @@ const pdp=p=>{
  <div>
   <h1>${p.name}</h1>
   <div class="mute">${p.type} · Black</div>
-  <div class="price">$${p.price} <span class="small">pre-order</span></div>
+  <div class="price">$${p.price} <span class="small">expected price · coming soon</span></div>
   <p class="desc" style="margin-top:20px"><em style="font-family:var(--serif);font-size:22px">${p.lede}</em></p>
   <p>${p.body}</p>
   <div class="lbl"><span>Size</span><a href="#size-guide" class="small">Size guide</a></div>
   <div class="sizes" role="group" aria-label="Size">${S.map(r=>`<button type="button" aria-pressed="false" data-size="${r[0]}">${r[0]}</button>`).join('')}</div>
   <div class="small" id="sizeNote">Waist in inches: ${S.map(r=>r[0]+' '+r[1]).join(', ')}</div>
-  <button class="cta" id="addBtn" type="button">Select a size</button>
+  <form class="join" id="notifyForm" style="margin-top:20px;max-width:none">
+   <input id="notifyEmail" type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email">
+   <button type="submit" id="addBtn">Notify me</button>
+  </form>
+  <div class="small" style="margin-top:8px">Pick your size and we'll email you when the ${p.name} is ready. No more than one email a month.</div>
   <div class="ok" id="addOk" role="status"></div>
   <details open><summary>Details</summary><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul></details>
   <details><summary>Fabric</summary><p>${p.fabric}</p></details>
@@ -482,25 +497,29 @@ const pdp=p=>{
 };
 $('pdp').addEventListener('click',e=>{
  const s=e.target.closest('[data-size]');
- if(s){size=s.dataset.size;document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b===s));const p=P.find(x=>x.id===cur);$('addBtn').textContent=`Pre-order ${p.name}, ${size}`;$('addOk').textContent='';return}
- if(e.target.id==='addBtn'){if(!size){$('addOk').textContent='Choose a size first.';return}bag++;$('bag').textContent=`Bag (${bag})`;$('addOk').textContent=`Added. This preview does not take orders; checkout runs on Shopify.`}
+ if(s){size=s.dataset.size;document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b===s));const p=P.find(x=>x.id===cur);$('addBtn').textContent=`Notify me, size ${size}`;$('addOk').textContent='';return}
+});
+$('pdp').addEventListener('submit',e=>{
+ if(e.target.id!=='notifyForm')return;e.preventDefault();
+ const p=P.find(x=>x.id===cur);
+ send(e.target,$('addOk'),{_subject:`VEIL waitlist: ${p.name}${size?' ('+size+')':''}`,type:'Product waitlist',product:p.name,size:size||'Not chosen',email:$('notifyEmail').value},`You're on the list for the ${p.name}. We'll email you when it's ready.`);
 });
 
-$('askForm').addEventListener('submit',e=>{e.preventDefault();$('askOk').textContent='Thank you, noted. This preview does not send suggestions; on Shopify this goes to your inbox through the contact form.';e.target.reset()});
+$('askForm').addEventListener('submit',e=>{e.preventDefault();const t=document.querySelector('[name=topic]:checked');send(e.target,$('askOk'),{_subject:'VEIL suggestion: '+(t?t.value:''),type:'Suggestion',topic:t?t.value:'',suggestion:$('askText').value,email:$('askEmail').value||'Not given'},'Thank you. Every suggestion is read.')});
 
-$('joinForm').addEventListener('submit',e=>{e.preventDefault();$('joinOk').textContent='Thank you. This preview does not send emails; on Shopify this connects to your mailing list.';e.target.reset()});
+$('joinForm').addEventListener('submit',e=>{e.preventDefault();send(e.target,$('joinOk'),{_subject:'VEIL waitlist sign-up',type:'Waitlist',email:$('joinEmail').value},"You're on the waitlist. We'll be in touch when VEIL opens.")});
 
 let cur='';
-const views=['home','collection','about','size-guide','store-copy'];
+const views=['home','collection','about','size-guide'];
 const route=()=>{
  const h=location.hash.slice(1)||'home';
  const p=P.find(x=>x.id===h);
- const v=p?'product':(views.includes(h)?h:'home');
+ const v=p?'product':(views.includes(h)?h:'home');const wl=h==='waitlist';
  if(p){cur=p.id;pdp(p)}
  document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v||(p&&a.getAttribute('href')==='#collection')));
  document.title=(p?p.name:{home:'VEIL',collection:'Collection','about':'About','size-guide':'Size guide','store-copy':'Shopify copy'}[v])+' · VEIL';
- window.scrollTo(0,0);
+ if(wl)setTimeout(()=>$('waitlistBand').scrollIntoView(),0);else window.scrollTo(0,0);
 };
 addEventListener('hashchange',route);route();
 }
