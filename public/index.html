@@ -97,6 +97,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 .chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #3f3f45;font-size:15px;cursor:pointer}
 .chips input:checked+span{background:var(--hi);color:#0a0a0b;border-color:var(--hi)}
 .chips input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+.offer{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;background:#141416;border:1px solid #26262a;padding:14px 18px;margin:-8px 0 28px}.offer b{font-family:var(--serif);font-size:22px;font-weight:500}.offer span{color:var(--mute)}
 .coll{font-size:14px;color:var(--grey);margin-bottom:8px}
 .next{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 .next h2{font-size:34px}
@@ -259,6 +260,7 @@ footer .mark{font-size:28px}
 <section data-view="collection">
   <div class="band"><div class="wrap">
     <div class="head"><div><div class="coll">Collection 01</div><h1>The Lace Collection</h1><p class="mute" style="margin:0;max-width:60ch">VEIL's first collection. Six pieces built on what we know best: dense stretch floral lace with real weight, and silk-blend charmeuse where a piece needs drape. All in black, all sized XS to XL.</p></div><span class="small">Coming soon</span></div>
+    <div class="offer"><b>Launch offer</b><span>Any 3 of the Seta, Ombra, Atelier and Nero for $165. Mix styles and sizes.</span></div>
     <div class="grid" id="colGrid"></div>
     <div class="next">
       <div><div class="coll">What comes next</div><h2>More collections to follow</h2><p class="mute">The Lace Collection is the first chapter. Future VEIL collections will bring new fabrics and new silhouettes, held to the same fit standard. Tell us what you'd like to see.</p></div>
@@ -378,7 +380,7 @@ footer .mark{font-size:28px}
 <script>
 {
 const P=[
- {id:'seta',name:'The Seta',type:'Lace thong',price:68,range:'$68–$88',img:'img/seta.jpg',
+ {id:'seta',name:'The Seta',type:'Lace thong',price:58,range:'$58',img:'img/seta.jpg',
   alt:'The Seta lace thong with covered pouch on black marble, grey VEIL waistband',
   lede:'Minimal at the back, considered at the front.',
   body:'The Seta pairs a fully covered, contoured pouch with a body of dense stretch floral lace and a clean thong back. Premium nylon-spandex lace holds its shape and feels smooth against the skin, with scalloped lace edges at the hip. It is finished, like every VEIL piece, with our medium-width waistband in firm, smooth elastic and grey VEIL lettering.',
@@ -386,7 +388,7 @@ const P=[
   fabric:'Dense stretch floral lace in premium nylon-spandex. Waistband in firm medium-width elastic with a smooth finish.',
   fit:'Close fit with a low-profile pouch. Between sizes, size down.',
   seo:'The Seta: a men\'s dense stretch lace thong with a covered pouch and the medium-width VEIL waistband. Black. American sizing XS to XL.'},
- {id:'ombra',name:'The Ombra',type:'Lace brief',price:72,range:'$72–$92',img:'img/ombra.jpg',
+ {id:'ombra',name:'The Ombra',type:'Lace brief',price:62,range:'$62',img:'img/ombra.jpg',
   alt:'The Ombra lace brief on black marble, grey VEIL waistband',
   lede:'The everyday brief, rewritten in lace.',
   body:'The Ombra is a classic brief cut in dense stretch floral lace, with a contoured front, a full back and scalloped lace edges at the leg. Premium nylon-spandex lace holds its shape and feels smooth against the skin, so it wears as easily as the basics it replaces. It is finished with the medium-width VEIL waistband in firm, smooth elastic with grey lettering, the same band as every piece in the collection.',
@@ -394,7 +396,7 @@ const P=[
   fabric:'Dense stretch floral lace in premium nylon-spandex. Waistband in firm medium-width elastic with a smooth finish.',
   fit:'Classic brief rise and coverage. True to size.',
   seo:'The Ombra: a men\'s brief in dense stretch floral lace with a contoured front and the medium-width VEIL waistband. Black. American sizing XS to XL.'},
- {id:'atelier',name:'The Atelier',type:'Lace jockstrap',price:78,range:'$78–$98',img:'img/atelier.jpg',
+ {id:'atelier',name:'The Atelier',type:'Lace jockstrap',price:64,range:'$64',img:'img/atelier.jpg',
   alt:'The Atelier lace jockstrap with lace leg straps on black marble, grey VEIL waistband',
   lede:'A jockstrap built like tailoring.',
   body:'The Atelier pairs a contoured pouch in dense stretch floral lace with matching lace leg straps that frame rather than cut. The lace has a soft, substantial hand and holds its shape through the day, and the straps are edged so they lie flat. It is finished with the medium-width VEIL waistband in firm, smooth elastic with grey lettering, the same band as every piece in the collection.',
@@ -402,7 +404,7 @@ const P=[
   fabric:'Dense stretch floral lace in premium nylon-spandex. Waistband in firm medium-width elastic with a smooth finish.',
   fit:'Supportive pouch, straps sit under the seat without digging. Between sizes, size down.',
   seo:'The Atelier: a men\'s lace jockstrap with a dense stretch lace pouch, matching lace leg straps and the medium-width VEIL waistband. Black. Sizes XS to XL.'},
- {id:'nero',name:'The Nero',type:'Lace boxer brief',price:88,range:'$88–$108',img:'img/nero-lace.jpg',
+ {id:'nero',name:'The Nero',type:'Lace boxer brief',price:72,range:'$72',img:'img/nero-lace.jpg',
   alt:'The Nero lace boxer brief with sheer side panels on black marble, grey VEIL waistband',
   lede:'The foundation of the collection.',
   body:'The Nero is a full boxer brief with a front panel of dense stretch floral lace, set between sheer mesh side panels traced with lace. The contrast is deliberate: the lace gives weight and coverage where it matters, and the mesh keeps the line light at the hip. A shaped front seam and finished leg openings keep it in place through the day. It is finished with the medium-width VEIL waistband in firm, smooth elastic with grey lettering.',
@@ -410,7 +412,7 @@ const P=[
   fabric:'Dense stretch floral lace in premium nylon-spandex, with sheer stretch mesh side panels. Waistband in firm medium-width elastic with a smooth finish.',
   fit:'True to size with full coverage at the front and a lighter feel at the hip. Between sizes, size up.',
   seo:'The Nero: a men\'s boxer brief in dense stretch floral lace with sheer mesh side panels and the medium-width VEIL waistband. Black. American sizing XS to XL.'},
- {id:'linea',name:'The Linea',type:'Satin thigh short',price:98,range:'$98–$128',img:'img/linea.jpg',
+ {id:'linea',name:'The Linea',type:'Satin thigh short',price:95,range:'$95',img:'img/linea.jpg',
   alt:'The Linea satin short with wide lace hem on black marble, grey VEIL waistband',
   lede:'Silk-blend charmeuse with a dense lace hem.',
   body:'The Linea is a thigh-length short in silk-blend charmeuse, with a fluid drape and a soft sheen that catches low light. A wide hem of dense floral lace finishes each leg. Wear it to sleep, to lounge, or on its own. It is set on the medium-width VEIL waistband in firm, smooth elastic with grey lettering, the same band as every piece in the collection.',
@@ -418,7 +420,7 @@ const P=[
   fabric:'Silk-blend charmeuse body with a dense stretch floral lace hem. Waistband in firm medium-width elastic with a smooth finish.',
   fit:'Relaxed through the seat and leg, ends mid-thigh. Between sizes, size up.',
   seo:'The Linea: a men\'s thigh-length short in silk-blend charmeuse with a wide lace hem and the medium-width VEIL waistband. Black. Sizes XS to XL.'},
- {id:'the-veil',name:'The Veil',type:'Lace bodysuit',price:168,range:'$168–$218',img:'',
+ {id:'the-veil',name:'The Veil',type:'Lace bodysuit',price:165,range:'$165',img:'',
   alt:'Illustration of the Veil bodysuit: long sleeves, high neck, lace throughout, VEIL waistband at the waist',
   lede:'The piece the house is named for.',
   body:'The Veil is a long-sleeve, high-neck bodysuit in dense stretch floral lace, cut close from collar to cuff and finished with a shorts bottom. The medium-width VEIL waistband sits at the natural waist, the same firm, smooth elastic with grey lettering that finishes every piece, so the bodysuit reads as one line from neck to thigh.',
@@ -495,7 +497,7 @@ const pdp=p=>{
  <div>
   <h1>${p.name}</h1>
   <div class="mute">${p.type} · Black · The Lace Collection</div>
-  <div class="price">$${p.price} <span class="small">expected price · coming soon</span></div>
+  <div class="price">$${p.price} <span class="small">expected price · coming soon</span></div>${['seta','ombra','atelier','nero'].includes(p.id)?'<div class="small">Launch offer: any 3 of the Seta, Ombra, Atelier and Nero for $165</div>':''}
   <p class="desc" style="margin-top:20px"><em style="font-family:var(--serif);font-size:22px">${p.lede}</em></p>
   <p>${p.body}</p>
   <div class="lbl"><span>Size</span><a href="#size-guide" class="small">Size guide</a></div>
