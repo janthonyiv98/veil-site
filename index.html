@@ -106,6 +106,12 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 /* forms */
 form.join{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;max-width:520px}
 form.join input{flex:1 1 220px;font:16px var(--sans);min-height:48px;padding:0 16px;background:#0d0d0e;color:var(--ink);border:1px solid #3a3a3f;border-radius:0}
+button.busy{opacity:.75;cursor:progress}
+button.busy::after{content:"";width:14px;height:14px;margin-left:10px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+button.sent,button.sent:hover{background:#2f6b4a;border-color:#2f6b4a;color:#fff;animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.05)}}
+.ok.sent{color:#7fc79b}.ok.err{color:#e3a2a2}
 .ok{color:var(--hi);margin-top:12px;min-height:1.5em}
 
 /* product page */
@@ -160,7 +166,7 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 footer a{display:block;color:var(--mute);text-decoration:none;padding:5px 0;font-size:15px}
 footer a:hover{color:var(--ink)}
 footer .mark{font-size:28px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -466,13 +472,21 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
 const ENDPOINT='https://formsubmit.co/ajax/hello@veilhomme.com';
 const send=async(form,out,data,ok)=>{
  const b=form.querySelector('button[type=submit]'),label=b.textContent;
- b.disabled=true;b.textContent='Sending...';out.textContent='';
+ if(b.disabled)return;
+ const done=(cls,msg,btn)=>{b.classList.remove('busy');b.classList.add(cls);b.textContent=btn;out.className='ok '+cls;out.textContent=msg;
+  setTimeout(()=>{b.classList.remove(cls);b.textContent=label;b.disabled=false},cls==='sent'?4000:2500)};
+ b.disabled=true;b.classList.add('busy');b.textContent='Sending';out.className='ok';out.textContent='';
+ const body=new URLSearchParams({...data,_template:'table',_captcha:'false',page:location.href});
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
  try{
-  const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_template:'table',_captcha:'false',page:location.href})});
-  if(!res.ok)throw 0;
-  out.textContent=ok;form.reset();
- }catch{out.textContent='Something went wrong. Please try again in a moment.'}
- b.disabled=false;b.textContent=label;
+  const res=await fetch(ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body,signal:ctl.signal});
+  let j={};try{j=await res.json()}catch{}
+  if(res.ok&&String(j.success)!=='false'){done('sent',ok,'\u2713 Sent');form.reset();return}
+  if(/activat/i.test(j.message||''))throw new Error('setup');
+  throw new Error('fail');
+ }catch(e){
+  done('err',e.name==='AbortError'?'That took too long. Please check your connection and try again.':e.message==='setup'?'Our sign-up is still being set up. Please try again shortly, or email hello@veilhomme.com.':'Something went wrong. Please try again, or email hello@veilhomme.com.','Try again');
+ }finally{clearTimeout(timer)}
 };
 let size='';
 const pdp=p=>{
