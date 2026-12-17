@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VEIL website</title>
-<meta name="claude:search" content="A dark, luxury website for VEIL, a men's lingerie label, with landing, collection, product, about and size guide pages. Black marble, dense black lace and product photography set the mood for luxury lingerie cut to fit men, with grey serif lettering. Shoppers browse six black lace and satin pieces, pick a size and join the waitlist, or send a suggestion; a store copy page holds ready-to-paste product descriptions.">
+<meta name="claude:search" content="A dark, luxury website for VEIL, a men's lingerie house, with landing, collection (The Lace Collection), product, about and size guide pages. Black marble, dense black lace and product photography set the mood for luxury lingerie cut to fit men, with grey serif lettering. Shoppers browse six black lace and satin pieces, pick a size and join the waitlist, or send a suggestion; a store copy page holds ready-to-paste product descriptions.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-57.0%20-80.0%20260.0%20260.0%22%3E%3Crect%20x%3D%22-1000%22%20y%3D%22-1000%22%20width%3D%223000%22%20height%3D%223000%22%20fill%3D%22%230A0A0B%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238E8E93%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22butt%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M0%200L32.0%20100L64%200%22/%3E%3Cpath%20d%3D%22M96%203.0H146M96%2050H138.0M96%2097.0H146%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -97,6 +97,9 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 .chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #3f3f45;font-size:15px;cursor:pointer}
 .chips input:checked+span{background:var(--hi);color:#0a0a0b;border-color:var(--hi)}
 .chips input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+.coll{font-size:14px;color:var(--grey);margin-bottom:8px}
+.next{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.next h2{font-size:34px}
 .wb{background:#121214;border-block:1px solid #1f1f22;height:76px;display:grid;place-items:center;margin:32px 0;box-shadow:inset 0 1px 0 #2a2a2e,inset 0 -1px 0 #050505}
 .wb span{font-size:26px}
 
@@ -165,7 +168,7 @@ footer .mark{font-size:28px}
 <header><div class="wrap">
   <a class="logo" href="#home" aria-label="VEIL home" style="color:var(--grey)"><svg viewBox="-4 -4 270 108" style="height:20px;width:auto;display:block" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><path d="M0 0L32 100L64 0"/><path d="M96 3.0H146M96 50H138M96 97.0H146"/><path d="M180 0V100"/><path d="M214 0V97.0H262"/></g></svg></a>
   <nav>
-    <a href="#collection">Collection</a>
+    <a href="#collection">Collections</a>
     <a href="#about">About</a>
     <a href="#size-guide">Size guide</a>
   </nav>
@@ -177,12 +180,12 @@ footer .mark{font-size:28px}
 <section data-view="home">
   <div class="hero"><div class="in">
     <h1>Luxury lingerie for men, cut to fit</h1>
-    <p>Lingerie made for a man's body and sized the American way. Dense stretch lace and silk-blend charmeuse, made to be worn and kept.</p>
-    <div class="row"><a class="btn" href="#waitlist">Join the waitlist</a><a class="btn ghost" href="#collection">See the collection</a></div>
+    <p>VEIL is a lingerie house for men: made for a man's body, sized the American way, and built to be worn and kept. Our first collection, The Lace Collection, launches soon in black.</p>
+    <div class="row"><a class="btn" href="#waitlist">Join the waitlist</a><a class="btn ghost" href="#collection">The Lace Collection</a></div>
   </div></div>
 
   <div class="band"><div class="wrap">
-    <div class="head"><div><h2>The collection</h2><p class="mute" style="margin:0">Launching in black. Join the waitlist for first access.</p></div><a class="btn ghost" href="#collection">View all six</a></div>
+    <div class="head"><div><div class="coll">Collection 01</div><h2>The Lace Collection</h2><p class="mute" style="margin:0">Six pieces in dense stretch lace and silk-blend charmeuse. Launching in black.</p></div><a class="btn ghost" href="#collection">View the collection</a></div>
     <div class="grid" id="homeGrid"></div>
   </div></div>
 
@@ -213,7 +216,7 @@ footer .mark{font-size:28px}
     <div class="row"><a class="btn" href="#size-guide">Find your size</a></div>
   </div></div>
 
-  <div class="band"><div class="wrap split" style="align-items:start">
+  <div class="band" id="suggestBand"><div class="wrap split" style="align-items:start">
     <div>
       <h2>Tell us what you want</h2>
       <p>VEIL is built around what men actually want to wear. Tell us the piece you can never find, a colour you want next, or where other brands get the fit wrong. We read every suggestion.</p>
@@ -249,8 +252,12 @@ footer .mark{font-size:28px}
 <!-- COLLECTION -->
 <section data-view="collection">
   <div class="band"><div class="wrap">
-    <div class="head"><div><h1>The collection</h1><p class="mute" style="margin:0">Six pieces of luxury lingerie for men, launching in black.</p></div><span class="small">Coming soon. Sizes XS to XL.</span></div>
+    <div class="head"><div><div class="coll">Collection 01</div><h1>The Lace Collection</h1><p class="mute" style="margin:0;max-width:60ch">VEIL's first collection. Six pieces built on what we know best: dense stretch floral lace with real weight, and silk-blend charmeuse where a piece needs drape. All in black, all sized XS to XL.</p></div><span class="small">Coming soon</span></div>
     <div class="grid" id="colGrid"></div>
+    <div class="next">
+      <div><div class="coll">What comes next</div><h2>More collections to follow</h2><p class="mute">The Lace Collection is the first chapter. Future VEIL collections will bring new fabrics and new silhouettes, held to the same fit standard. Tell us what you'd like to see.</p></div>
+      <div class="row" style="margin:0"><a class="btn" href="#suggest">Suggest a piece</a><a class="btn ghost" href="#waitlist">Join the waitlist</a></div>
+    </div>
   </div></div>
 </section>
 
@@ -280,7 +287,7 @@ footer .mark{font-size:28px}
       <div><h3>Fit first</h3><p>A beautiful piece that does not fit is not luxury. We start every pattern from a man's measurements and hold one fit standard across the collection.</p></div>
       <div><h3>Lace, done properly</h3><p>Lace is what we know. We choose it for density and hand, so it holds its shape, feels smooth on the skin and lasts.</p></div>
       <div><h3>Honest materials</h3><p>We describe our fabrics by what they are. When our final samples arrive, we will tell you more about where they come from.</p></div>
-      <div><h3>Fewer, better</h3><p>Six pieces at launch, all in black. Each has a reason to exist, and each is made to last longer than a season.</p></div>
+      <div><h3>Fewer, better</h3><p>We launch one collection at a time. The Lace Collection is six pieces, all in black. Each has a reason to exist, and each is made to last longer than a season.</p></div>
     </div>
   </div></div>
   <div class="band"><div class="wrap split">
@@ -337,7 +344,7 @@ footer .mark{font-size:28px}
 
 <footer><div class="wrap">
   <div><div style="color:var(--grey)" aria-label="VEIL"><svg viewBox="-4 -4 270 108" style="height:30px;width:auto;display:block" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M0 0L32 100L64 0"/><path d="M96 2.5H146M96 50H138M96 97.5H146"/><path d="M180 0V100"/><path d="M214 0V97.5H262"/></g></svg></div><p class="small" style="margin-top:12px">Luxury lace for men. Launching in black.</p></div>
-  <div><a href="#collection">Collection</a><a href="#about">About</a><a href="#size-guide">Size guide</a></div>
+  <div><a href="#collection">The Lace Collection</a><a href="#about">About</a><a href="#size-guide">Size guide</a></div>
   <div id="footProducts"></div>
   <div><span class="small">Care: hand wash cold, lay flat to dry.</span></div>
 </div></footer>
@@ -470,11 +477,11 @@ const send=async(form,out,data,ok)=>{
 let size='';
 const pdp=p=>{
  size='';
- $('pdp').innerHTML=`<div class="crumb"><a href="#collection">Collection</a> / ${p.name}</div>
+ $('pdp').innerHTML=`<div class="crumb"><a href="#collection">The Lace Collection</a> / ${p.name}</div>
  <div class="pdp"><div class="ph">${pic(p)}</div>
  <div>
   <h1>${p.name}</h1>
-  <div class="mute">${p.type} · Black</div>
+  <div class="mute">${p.type} · Black · The Lace Collection</div>
   <div class="price">$${p.price} <span class="small">expected price · coming soon</span></div>
   <p class="desc" style="margin-top:20px"><em style="font-family:var(--serif);font-size:22px">${p.lede}</em></p>
   <p>${p.body}</p>
@@ -514,12 +521,12 @@ const views=['home','collection','about','size-guide'];
 const route=()=>{
  const h=location.hash.slice(1)||'home';
  const p=P.find(x=>x.id===h);
- const v=p?'product':(views.includes(h)?h:'home');const wl=h==='waitlist';
+ const v=p?'product':(views.includes(h)?h:'home');const wl=h==='waitlist'?'waitlistBand':h==='suggest'?'suggestBand':'';
  if(p){cur=p.id;pdp(p)}
  document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v||(p&&a.getAttribute('href')==='#collection')));
- document.title=(p?p.name:{home:'VEIL',collection:'Collection','about':'About','size-guide':'Size guide','store-copy':'Shopify copy'}[v])+' · VEIL';
- if(wl)setTimeout(()=>$('waitlistBand').scrollIntoView(),0);else window.scrollTo(0,0);
+ document.title=(p?p.name:{home:'VEIL',collection:'The Lace Collection','about':'About','size-guide':'Size guide','store-copy':'Shopify copy'}[v])+' · VEIL';
+ if(wl)setTimeout(()=>$(wl).scrollIntoView(),0);else window.scrollTo(0,0);
 };
 addEventListener('hashchange',route);route();
 }
