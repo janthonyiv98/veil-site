@@ -227,7 +227,7 @@ footer .mark{font-size:28px}
       <h2>Tell us what you want</h2>
       <p>VEIL is built around what men actually want to wear. Tell us the piece you can never find, a colour you want next, or where other brands get the fit wrong. We read every suggestion.</p>
     </div>
-    <form class="ask" id="askForm">
+    <form class="ask" id="askForm"><input name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <div class="chips" role="group" aria-label="Topic">
         <label><input type="radio" name="topic" id="tNew" value="A new piece" checked><span>A new piece</span></label>
         <label><input type="radio" name="topic" id="tCol" value="A colour"><span>A colour</span></label>
@@ -247,7 +247,7 @@ footer .mark{font-size:28px}
     <h2>Join the waitlist</h2>
     <p class="mute">Be first to know when VEIL opens. Waitlist members get first access to the launch, before anyone else.</p>
     <p class="promise">Our promise: no more than one email a month.</p>
-    <form class="join" id="joinForm">
+    <form class="join" id="joinForm"><input name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <input id="joinEmail" type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email">
       <button type="submit">Join the waitlist</button>
     </form>
@@ -469,23 +469,22 @@ $('copyList').innerHTML=P.map((p,i)=>`<div class="copy">
 <pre>${esc(html(p))}</pre></div>`).join('');
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(html(P[b.dataset.copy]));b.textContent='Copied'}catch{b.textContent='Select the text below to copy'}setTimeout(()=>b.textContent='Copy body HTML',2200)});
 
-const ENDPOINT='https://formsubmit.co/ajax/hello@veilhomme.com';
+const ENDPOINT='/api/submit';
 const send=async(form,out,data,ok)=>{
  const b=form.querySelector('button[type=submit]'),label=b.textContent;
  if(b.disabled)return;
  const done=(cls,msg,btn)=>{b.classList.remove('busy');b.classList.add(cls);b.textContent=btn;out.className='ok '+cls;out.textContent=msg;
   setTimeout(()=>{b.classList.remove(cls);b.textContent=label;b.disabled=false},cls==='sent'?4000:2500)};
  b.disabled=true;b.classList.add('busy');b.textContent='Sending';out.className='ok';out.textContent='';
- const body=new URLSearchParams({...data,_template:'table',_captcha:'false',page:location.href});
+ const body=JSON.stringify({...data,_hp:form.querySelector('[name=_hp]')?.value||'',page:location.hash||'#home'});
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
  try{
-  const res=await fetch(ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body,signal:ctl.signal});
+  const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:ctl.signal});
   let j={};try{j=await res.json()}catch{}
-  if(res.ok&&String(j.success)!=='false'){done('sent',ok,'\u2713 Sent');form.reset();return}
-  if(/activat/i.test(j.message||''))throw new Error('setup');
-  throw new Error('fail');
+  if(res.ok&&j.ok){done('sent',ok,'\u2713 Sent');form.reset();return}
+  throw new Error(j.error==='email'?'email':'fail');
  }catch(e){
-  done('err',e.name==='AbortError'?'That took too long. Please check your connection and try again.':e.message==='setup'?'Our sign-up is still being set up. Please try again shortly, or email hello@veilhomme.com.':'Something went wrong. Please try again, or email hello@veilhomme.com.','Try again');
+  done('err',e.name==='AbortError'?'That took too long. Please check your connection and try again.':e.message==='email'?'Please check your email address and try again.':'Something went wrong. Please try again, or email hello@veilhomme.com.','Try again');
  }finally{clearTimeout(timer)}
 };
 let size='';
@@ -502,7 +501,7 @@ const pdp=p=>{
   <div class="lbl"><span>Size</span><a href="#size-guide" class="small">Size guide</a></div>
   <div class="sizes" role="group" aria-label="Size">${S.map(r=>`<button type="button" aria-pressed="false" data-size="${r[0]}">${r[0]}</button>`).join('')}</div>
   <div class="small" id="sizeNote">Waist in inches: ${S.map(r=>r[0]+' '+r[1]).join(', ')}</div>
-  <form class="join" id="notifyForm" style="margin-top:20px;max-width:none">
+  <form class="join" id="notifyForm" style="margin-top:20px;max-width:none"><input name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
    <input id="notifyEmail" type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email">
    <button type="submit" id="addBtn">Notify me</button>
   </form>
