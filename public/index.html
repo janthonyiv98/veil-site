@@ -76,6 +76,10 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 .split img{width:100%;aspect-ratio:1;object-fit:cover}
 @media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
 .alt{background:var(--bg2)}
+.lace-band{position:relative;overflow:hidden;background:#0b0b0c}
+.lace-band::before{content:"";position:absolute;top:0;right:0;bottom:0;width:min(62%,1000px);background:url(/img/lace-close.jpg) center top/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%);opacity:.85}
+.lace-band .wrap{position:relative}
+@media(max-width:900px){.lace-band::before{width:100%;background-size:auto 135%;background-position:center bottom;opacity:.28;-webkit-mask-image:none;mask-image:none}}
 .band-wide{position:relative;min-height:520px;display:grid;align-items:center;background:#0b0b0c url(/img/campaign-2.jpg) 30% 40%/cover}
 .band-wide::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,8,9,.95) 0%,rgba(8,8,9,.7) 45%,rgba(8,8,9,.05) 75%)}
 .band-wide .in{position:relative;margin-left:auto;max-width:540px;padding:48px max(5vw,16px)}
@@ -254,7 +258,7 @@ h3,.card h3,.pillars h3{font-weight:300}
     </form>
   </div></div>
 
-  <div class="band alt" id="waitlistBand"><div class="wrap">
+  <div class="band alt lace-band" id="waitlistBand"><div class="wrap">
     <h2>Join the waitlist</h2>
     <p class="mute">Be first to know when VEIL opens. Waitlist members get first access to the launch, before anyone else.</p>
     <p class="promise">Our promise: no more than one email a month.</p>
