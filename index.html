@@ -456,7 +456,7 @@ $('copyList').innerHTML=P.map((p,i)=>`<div class="copy">
 <pre>${esc(html(p))}</pre></div>`).join('');
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(html(P[b.dataset.copy]));b.textContent='Copied'}catch{b.textContent='Select the text below to copy'}setTimeout(()=>b.textContent='Copy body HTML',2200)});
 
-const ENDPOINT='__ENDPOINT__';
+const ENDPOINT='https://formsubmit.co/ajax/hello@veilhomme.com';
 const send=async(form,out,data,ok)=>{
  const b=form.querySelector('button[type=submit]'),label=b.textContent;
  b.disabled=true;b.textContent='Sending...';out.textContent='';
